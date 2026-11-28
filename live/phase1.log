@@ -1,0 +1,14 @@
+[send] deploy_terms_watch
+  0x3724f39832e02d3270ef2e9e470bd9c89e74ef36656a02aaadfe05a0543beaf1 decided/accepted MAJORITY_AGREE exec=SUCCESS votes=['agree', 'agree', 'agree', 'agree', 'idle'] err=None
+[send] watch_demo_policy
+  0x87cb1406bae716e3be4dffb205fae1a053db03d3e79ae41a4f07b19c958d7fae decided/accepted MAJORITY_AGREE exec=SUCCESS votes=['agree', 'agree', 'agree', 'idle', 'idle'] err=None
+[send] check_demo_v1
+  0x801de6503b339d4154249ffc71026becceca758bc2ce93f2963cda9aa21c2dcc decided/accepted MAJORITY_AGREE exec=SUCCESS votes=['agree', 'agree', 'agree', 'disagree', 'idle'] err=None
+[send] watch_github_tos
+  0xb91e46faacb2d274facfbcbebc8079ec17fd2c771e768e97606df3213ad8d7e0 decided/accepted MAJORITY_AGREE exec=SUCCESS votes=['agree', 'agree', 'agree', 'idle', 'idle'] err=None
+[send] check_github_tos
+  0x05a58e6bdbe63da6e3477cf383870c0857ad6add67a740d836ee42a3cc8e2d0c decided/accepted MAJORITY_AGREE exec=SUCCESS votes=['agree', 'agree', 'agree', 'disagree', 'disagree'] err=None
+[send] recheck_within_6h_must_revert
+  0x5d93fce223b2a0dc30b409c59e9958b6eb85c125c9c661e2af601a4623544771 decided/accepted MAJORITY_AGREE exec=ERROR votes=['agree', 'agree', 'agree', 'idle', 'idle'] err=[EXPECTED] one check per 6 h; next after 2026-11-29T00:20:23Z
+[send] http_url_must_revert
+  0xedf5823eb210aaf6f3ac699f127a965b9828c22595c6adf73607c05727cbc0de decided/accepted MAJORITY_AGREE exec=ERROR votes=['agree', 'agree', 'agree', 'idle', 'idle'] err=[EXPECTED] url must be https://host/path with no port, credentials or fragment
