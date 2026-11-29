@@ -59,7 +59,7 @@ if tw.view().changed_since(watch_id, accepted_version):
 | **GitHub Terms of Service** (real, 45,851 characters) | `AI_TRAINING: PRESENT`, verified quote: *"for the purpose of training, developing, and improving artificial intelligence and machine learning models and technologies of our Affiliates."* Also `UNILATERAL_CHANGE` and `LIABILITY_CAP: PRESENT` |
 | Re-check inside 6 h | reverts on-chain: `[EXPECTED] one check per 6 h` |
 | `http://` URL | reverts on-chain: `[EXPECTED] url must be https://...` |
-| Demo policy changed to v2 (arbitration + class waiver) | phase 2, below |
+| Demo policy changed to v2 (arbitration + class waiver), re-checked after 6 h | `versions: 2`, `changed_since(1, 1) == ["ARBITRATION", "CLASS_WAIVER"]`, both with verified quotes (tx `0xbfa36030…3794c23`, 3 agree, MAJORITY_AGREE) |
 
 The demo policy is hosted at <https://yoyoblair333-wq.github.io/termswatch/demo-terms.html> so the change can be shown end to end. Its git history in `yoyoblair333-wq.github.io` shows exactly when v2 was published.
 

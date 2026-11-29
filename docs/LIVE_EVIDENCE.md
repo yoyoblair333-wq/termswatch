@@ -28,6 +28,7 @@ Network: Genlayer Studio Network
 | 5 | check_github_tos | [`0x05a58e6b…8e2d0c`](https://explorer-studio.genlayer.com/tx/0x05a58e6bdbe63da6e3477cf383870c0857ad6add67a740d836ee42a3cc8e2d0c) | decided/accepted | MAJORITY_AGREE | SUCCESS | agree 3, disagree 2 |  |
 | 6 | recheck_within_6h_must_revert | [`0x5d93fce2…544771`](https://explorer-studio.genlayer.com/tx/0x5d93fce223b2a0dc30b409c59e9958b6eb85c125c9c661e2af601a4623544771) | decided/accepted | MAJORITY_AGREE | ERROR | agree 3, idle 2 | [EXPECTED] one check per 6 h; next after 2026-11-29T00:20:23Z |
 | 7 | http_url_must_revert | [`0xedf5823e…cbc0de`](https://explorer-studio.genlayer.com/tx/0xedf5823eb210aaf6f3ac699f127a965b9828c22595c6adf73607c05727cbc0de) | decided/accepted | MAJORITY_AGREE | ERROR | agree 3, idle 2 | [EXPECTED] url must be https://host/path with no port, credentials or fragment |
+| 8 | check_demo_v2 | [`0xbfa36030…794c23`](https://explorer-studio.genlayer.com/tx/0xbfa360302a69b2a72d88da8bf544de16168974e9c1bd236138cf545593794c23) | decided/accepted | MAJORITY_AGREE | SUCCESS | agree 3, idle 2 |  |
 
 ## State read back from the contracts
 
@@ -130,4 +131,74 @@ Network: Genlayer Studio Network
 "ABSENT"
 ```
 
-Run finished at 2026-11-28T18:22:02Z.
+### demo_after_v2
+
+```json
+{
+ "changed_at": "2026-11-29T00:47:21Z",
+ "checks": 2,
+ "clauses": {
+  "AI_TRAINING": "ABSENT",
+  "ARBITRATION": "PRESENT",
+  "AUTO_RENEWAL": "ABSENT",
+  "CLASS_WAIVER": "PRESENT",
+  "DATA_SALE": "ABSENT",
+  "LIABILITY_CAP": "PRESENT",
+  "TERMINATION_AT_WILL": "ABSENT",
+  "UNILATERAL_CHANGE": "PRESENT"
+ },
+ "created_at": "2026-11-28T18:20:12Z",
+ "creator": "0xe5f1B584BbA05edc9c1d546655CDb3466Df97b43",
+ "id": 1,
+ "last_check": "2026-11-29T00:47:21Z",
+ "last_status": "READ",
+ "name": "Brightline Notes ToS (demo)",
+ "url": "https://yoyoblair333-wq.github.io/termswatch/demo-terms.html",
+ "versions": 2
+}
+```
+
+### demo_version_2
+
+```json
+{
+ "at": "2026-11-29T00:47:21Z",
+ "changed": [
+  "ARBITRATION",
+  "CLASS_WAIVER"
+ ],
+ "clauses": {
+  "AI_TRAINING": "ABSENT",
+  "ARBITRATION": "PRESENT",
+  "AUTO_RENEWAL": "ABSENT",
+  "CLASS_WAIVER": "PRESENT",
+  "DATA_SALE": "ABSENT",
+  "LIABILITY_CAP": "PRESENT",
+  "TERMINATION_AT_WILL": "ABSENT",
+  "UNILATERAL_CHANGE": "PRESENT"
+ },
+ "quotes": {
+  "ARBITRATION": "Any dispute between you and Brightline Notes will be resolved by binding individual arbitration, and not in court.",
+  "CLASS_WAIVER": "You and Brightline Notes each waive the right to bring or participate in a class action, class arbitration or other representative proceeding.",
+  "LIABILITY_CAP": "in no event will Brightline Notes be liable for any indirect, incidental or consequential damages.",
+  "UNILATERAL_CHANGE": "We may modify these Terms at any time by posting the revised version on this page."
+ }
+}
+```
+
+### changed_since_v1
+
+```json
+[
+ "ARBITRATION",
+ "CLASS_WAIVER"
+]
+```
+
+### clause_arbitration_demo_v2
+
+```json
+"PRESENT"
+```
+
+Run finished at 2026-11-29T00:47:45Z.
