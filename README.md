@@ -51,6 +51,16 @@ if tw.view().changed_since(watch_id, accepted_version):
 | `get_version(id, v)` / `get_check(id, n)` | view | full history: labels, changed list, verified quotes, page size |
 | `get_watch`, `watch_of(url)`, `list_watches`, `stats` | view | registry |
 
+## Example consumer: TermsGate (deployed)
+
+[`contracts/terms_gate.py`](contracts/terms_gate.py) is a second, separate contract that gates on TermsWatch: a procurement allowlist that only approves vendors whose Terms of Service carry none of a fixed set of clauses. It has no model and fetches nothing; it reads the clause map TermsWatch validators already agreed on, through real cross-contract calls, and applies its policy in plain code.
+
+- `review(vendor)` calls `get_watch(id)` on TermsWatch. A forbidden clause `PRESENT` gives `rejected`. `UNCLEAR`/`UNKNOWN` gives `needs_human`. Otherwise it gives `approved`, pinned to that TermsWatch version. A reading older than the gate's `max_age_h`, never made, or `UNREADABLE` is refused.
+- If an approved vendor's terms later gain a forbidden clause, the next review gives `revoked`. It records which clauses appeared, using `changed_since(id, approved_version)`.
+- `is_approved(vendor)` is the one bool a payment contract checks.
+
+Live on studionet, gating on the TermsWatch deployment above: [`0x42f42502603ac5893CF3FF21e24583117d094A52`](https://explorer-studio.genlayer.com/address/0x42f42502603ac5893CF3FF21e24583117d094A52). The demo vendor (arbitration + class waiver added in v2) was **rejected**, GitHub was **approved** (`is_approved == true`), and a second gate with a 1-hour freshness rule **refused** the same reading on-chain. Every transaction: [docs/GATE_LIVE_EVIDENCE.md](docs/GATE_LIVE_EVIDENCE.md). 20 direct-mode tests cover approve, reject, needs_human, revoke, re-approve, stale, unreadable and bounds.
+
 ## Live run (studionet)
 
 | Step | Result |
@@ -92,6 +102,7 @@ The tests cover:
 ## Honest scope
 
 - **The labels are a reading, not legal advice.** UNCLEAR is a first-class answer. A downstream contract should decide what UNCLEAR means for it.
+- **`request_check` (TermsGate asking TermsWatch for a fresh reading via an emitted message) is covered by tests but was canceled by studionet both times we sent it live (NO_MAJORITY, no votes).** Until that works, call `check(id)` on TermsWatch directly, then `review`.
 - **Public pages only.** TermsWatch doesn't fetch behind logins, and a page that only renders via JavaScript falls back to the GenLayer renderer.
 - **Very long policies are read through an excerpt.** A clause phrased without any of the cue words could be missed and would read as ABSENT. The cue lists are in the contract and easy to extend.
 
