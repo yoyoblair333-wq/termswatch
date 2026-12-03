@@ -1,0 +1,352 @@
+{
+ "network": "studionet",
+ "terms_watch": "0x60D057b825B1D8068CeA05986d3c7d0c9e3cc61c",
+ "steps": [
+  {
+   "name": "tw_check_github_fresh",
+   "tx": "0x5c9c713f700167c98af86053b11149ce6ca27cae03840946fdf6d94f58b8f37d",
+   "at": "2026-12-03T21:40:45Z",
+   "status": "None",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "leader_result": {
+    "status": "return",
+    "payload": {
+     "readable": "{\"changed_at\":\"2026-11-28T18:21:09Z\",\"checks\":2,\"clauses\":{\"AI_TRAINING\":\"PRESENT\",\"ARBITRATION\":\"ABSENT\",\"AUTO_RENEWAL\":\"ABSENT\",\"CLASS_WAIVER\":\"ABSENT\",\"DATA_SALE\":\"ABSENT\",\"LIABILITY_CAP\":\"PRESENT\",\"TERMINATION_AT_WILL\":\"ABSENT\",\"UNILATERAL_CHANGE\":\"PRESENT\"},\"created_at\":\"2026-11-28T18:20:57Z\",\"creator\":\"0xe5f1B584BbA05edc9c1d546655CDb3466Df97b43\",\"id\":2,\"last_check\":\"2026-12-03T21:38:08Z\",\"last_status\":\"READ\",\"name\":\"GitHub Terms of Service\",\"url\":\"https://docs.github.com/en/site-policy/github-terms/github-terms-of-service\",\"versions\":1}"
+    }
+   },
+   "ok": true,
+   "contract": "0x60D057b825B1D8068CeA05986d3c7d0c9e3cc61c",
+   "method": "check",
+   "args": [
+    2
+   ]
+  },
+  {
+   "name": "tw_watch_fixture",
+   "tx": "0xf1ed0374c6f92ff092d0ac4510a5ebaf2b4b58ca033660ebdddea356c4039790",
+   "at": "2026-12-03T21:40:55Z",
+   "status": "None",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "leader_result": {
+    "status": "return",
+    "payload": {
+     "readable": "3"
+    }
+   },
+   "ok": true,
+   "contract": "0x60D057b825B1D8068CeA05986d3c7d0c9e3cc61c",
+   "method": "watch",
+   "args": [
+    "https://raw.githubusercontent.com/yoyoblair333-wq/termswatch/main/live/fixtures/gate-test-terms.txt",
+    "Harbor Ledger ToS (TermsGate fixture)"
+   ]
+  },
+  {
+   "name": "tw_check_fixture_read",
+   "tx": "0x62eb52bbf46df01149de63de9b883191d0715dde4de35d809e0675ab479b6bd6",
+   "at": "2026-12-03T21:41:17Z",
+   "status": "None",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "leader_result": {
+    "status": "return",
+    "payload": {
+     "readable": "{\"changed_at\":\"2026-12-03T21:40:58Z\",\"checks\":1,\"clauses\":{\"AI_TRAINING\":\"ABSENT\",\"ARBITRATION\":\"ABSENT\",\"AUTO_RENEWAL\":\"ABSENT\",\"CLASS_WAIVER\":\"ABSENT\",\"DATA_SALE\":\"ABSENT\",\"LIABILITY_CAP\":\"ABSENT\",\"TERMINATION_AT_WILL\":\"ABSENT\",\"UNILATERAL_CHANGE\":\"ABSENT\"},\"created_at\":\"2026-12-03T21:40:48Z\",\"creator\":\"0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E\",\"id\":3,\"last_check\":\"2026-12-03T21:40:58Z\",\"last_status\":\"READ\",\"name\":\"Harbor Ledger ToS (TermsGate fixture)\",\"url\":\"https://raw.githubusercontent.com/yoyoblair333-wq/termswatch/main/live/fixtures/gate-test-terms.txt\",\"versions\":1}"
+    }
+   },
+   "ok": true,
+   "contract": "0x60D057b825B1D8068CeA05986d3c7d0c9e3cc61c",
+   "method": "check",
+   "args": [
+    3
+   ]
+  },
+  {
+   "name": "deploy_gate_1h",
+   "tx": "0x57280f874532cbb1674531f29e2a19a10903ab8cdf8c6deedac8514ae527f209",
+   "at": "2026-12-03T21:41:28Z",
+   "status": "None",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "leader_result": {
+    "status": "return",
+    "payload": {
+     "readable": "null"
+    }
+   },
+   "ok": true,
+   "address": "0xBB135354Db2BF530C7a032863b033dC89b6E072c",
+   "args": [
+    "0x60D057b825B1D8068CeA05986d3c7d0c9e3cc61c",
+    [
+     "ARBITRATION",
+     "CLASS_WAIVER"
+    ],
+    1
+   ]
+  },
+  {
+   "name": "deploy_gate_30d",
+   "tx": "0xa39de406067a48973da09e16d4dcf09da76af92a7f1b13f5d7101e3d7decc6dd",
+   "at": "2026-12-03T21:41:39Z",
+   "status": "None",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "leader_result": {
+    "status": "return",
+    "payload": {
+     "readable": "null"
+    }
+   },
+   "ok": true,
+   "address": "0x8D093Bd70aCe0cE55AA5D91aF0d7aB68aeAa961B",
+   "args": [
+    "0x60D057b825B1D8068CeA05986d3c7d0c9e3cc61c",
+    [
+     "ARBITRATION",
+     "CLASS_WAIVER"
+    ],
+    720
+   ]
+  },
+  {
+   "name": "a_add_vendor_github",
+   "tx": "0xb04833aefede3ee5315a48ad05f047a9b3dcada0ab5b24aff5b824ef046b0199",
+   "at": "2026-12-03T21:41:49Z",
+   "status": "None",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "leader_result": {
+    "status": "return",
+    "payload": {
+     "readable": "1"
+    }
+   },
+   "ok": true,
+   "contract": "0xBB135354Db2BF530C7a032863b033dC89b6E072c",
+   "method": "add_vendor",
+   "args": [
+    "GitHub",
+    2
+   ]
+  },
+  {
+   "name": "a_review_github_approved",
+   "tx": "0x3119bca0391631a2fad06afb3305e47dfb54fb83cd7ab913a5b073a5fa72710d",
+   "at": "2026-12-03T21:42:00Z",
+   "status": "None",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "leader_result": {
+    "status": "return",
+    "payload": {
+     "readable": "{\"added_by\":\"0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E\",\"approved_version\":1,\"id\":1,\"name\":\"GitHub\",\"reading_at\":\"2026-12-03T21:38:08Z\",\"reasons\":[],\"reviewed_at\":\"2026-12-03T21:41:51Z\",\"status\":\"approved\",\"watch_id\":2}"
+    }
+   },
+   "ok": true,
+   "contract": "0xBB135354Db2BF530C7a032863b033dC89b6E072c",
+   "method": "review",
+   "args": [
+    1
+   ]
+  },
+  {
+   "name": "b_add_vendor_fixture",
+   "tx": "0x0826d9f6dc7151f2c208ef612457fece64303b01130cd39eb9201608edc23a0e",
+   "at": "2026-12-03T21:42:13Z",
+   "status": "None",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "leader_result": {
+    "status": "return",
+    "payload": {
+     "readable": "1"
+    }
+   },
+   "ok": true,
+   "contract": "0x8D093Bd70aCe0cE55AA5D91aF0d7aB68aeAa961B",
+   "method": "add_vendor",
+   "args": [
+    "Harbor Ledger (fixture)",
+    3
+   ]
+  },
+  {
+   "name": "b_review_fixture_approved",
+   "tx": "0x25c3aa573fd8f357c894b463e43ca0daa71a7b0d78abce37bd73bd0de2453c06",
+   "at": "2026-12-03T21:42:24Z",
+   "status": "None",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "leader_result": {
+    "status": "return",
+    "payload": {
+     "readable": "{\"added_by\":\"0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E\",\"approved_version\":1,\"id\":1,\"name\":\"Harbor Ledger (fixture)\",\"reading_at\":\"2026-12-03T21:40:58Z\",\"reasons\":[],\"reviewed_at\":\"2026-12-03T21:42:16Z\",\"status\":\"approved\",\"watch_id\":3}"
+    }
+   },
+   "ok": true,
+   "contract": "0x8D093Bd70aCe0cE55AA5D91aF0d7aB68aeAa961B",
+   "method": "review",
+   "args": [
+    1
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "name": "tw_github_after_check",
+   "at": "2026-12-03T21:40:46Z",
+   "contract": "0x60D057b825B1D8068CeA05986d3c7d0c9e3cc61c",
+   "method": "get_watch",
+   "args": [
+    2
+   ],
+   "value": {
+    "changed_at": "2026-11-28T18:21:09Z",
+    "checks": 2,
+    "clauses": {
+     "AI_TRAINING": "PRESENT",
+     "ARBITRATION": "ABSENT",
+     "AUTO_RENEWAL": "ABSENT",
+     "CLASS_WAIVER": "ABSENT",
+     "DATA_SALE": "ABSENT",
+     "LIABILITY_CAP": "PRESENT",
+     "TERMINATION_AT_WILL": "ABSENT",
+     "UNILATERAL_CHANGE": "PRESENT"
+    },
+    "created_at": "2026-11-28T18:20:57Z",
+    "creator": "0xe5f1B584BbA05edc9c1d546655CDb3466Df97b43",
+    "id": 2,
+    "last_check": "2026-12-03T21:38:08Z",
+    "last_status": "READ",
+    "name": "GitHub Terms of Service",
+    "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+    "versions": 1
+   }
+  },
+  {
+   "name": "tw_fixture_after_check",
+   "at": "2026-12-03T21:41:18Z",
+   "contract": "0x60D057b825B1D8068CeA05986d3c7d0c9e3cc61c",
+   "method": "get_watch",
+   "args": [
+    3
+   ],
+   "value": {
+    "changed_at": "2026-12-03T21:40:58Z",
+    "checks": 1,
+    "clauses": {
+     "AI_TRAINING": "ABSENT",
+     "ARBITRATION": "ABSENT",
+     "AUTO_RENEWAL": "ABSENT",
+     "CLASS_WAIVER": "ABSENT",
+     "DATA_SALE": "ABSENT",
+     "LIABILITY_CAP": "ABSENT",
+     "TERMINATION_AT_WILL": "ABSENT",
+     "UNILATERAL_CHANGE": "ABSENT"
+    },
+    "created_at": "2026-12-03T21:40:48Z",
+    "creator": "0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E",
+    "id": 3,
+    "last_check": "2026-12-03T21:40:58Z",
+    "last_status": "READ",
+    "name": "Harbor Ledger ToS (TermsGate fixture)",
+    "url": "https://raw.githubusercontent.com/yoyoblair333-wq/termswatch/main/live/fixtures/gate-test-terms.txt",
+    "versions": 1
+   }
+  },
+  {
+   "name": "a_vendor_after_review",
+   "at": "2026-12-03T21:42:01Z",
+   "contract": "0xBB135354Db2BF530C7a032863b033dC89b6E072c",
+   "method": "get_vendor",
+   "args": [
+    1
+   ],
+   "value": {
+    "added_by": "0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E",
+    "approved_version": 1,
+    "id": 1,
+    "name": "GitHub",
+    "reading_at": "2026-12-03T21:38:08Z",
+    "reasons": [],
+    "reviewed_at": "2026-12-03T21:41:51Z",
+    "status": "approved",
+    "watch_id": 2
+   }
+  },
+  {
+   "name": "a_is_approved_while_fresh",
+   "at": "2026-12-03T21:42:02Z",
+   "contract": "0xBB135354Db2BF530C7a032863b033dC89b6E072c",
+   "method": "is_approved",
+   "args": [
+    1
+   ],
+   "value": true
+  },
+  {
+   "name": "a_eligibility_while_fresh",
+   "at": "2026-12-03T21:42:03Z",
+   "contract": "0xBB135354Db2BF530C7a032863b033dC89b6E072c",
+   "method": "eligibility",
+   "args": [
+    1
+   ],
+   "value": {
+    "eligible": true,
+    "reason": "approved and current"
+   }
+  },
+  {
+   "name": "b_vendor_after_review",
+   "at": "2026-12-03T21:42:24Z",
+   "contract": "0x8D093Bd70aCe0cE55AA5D91aF0d7aB68aeAa961B",
+   "method": "get_vendor",
+   "args": [
+    1
+   ],
+   "value": {
+    "added_by": "0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E",
+    "approved_version": 1,
+    "id": 1,
+    "name": "Harbor Ledger (fixture)",
+    "reading_at": "2026-12-03T21:40:58Z",
+    "reasons": [],
+    "reviewed_at": "2026-12-03T21:42:16Z",
+    "status": "approved",
+    "watch_id": 3
+   }
+  },
+  {
+   "name": "b_is_approved_while_readable",
+   "at": "2026-12-03T21:42:25Z",
+   "contract": "0x8D093Bd70aCe0cE55AA5D91aF0d7aB68aeAa961B",
+   "method": "is_approved",
+   "args": [
+    1
+   ],
+   "value": true
+  },
+  {
+   "name": "b_eligibility_while_readable",
+   "at": "2026-12-03T21:42:27Z",
+   "contract": "0x8D093Bd70aCe0cE55AA5D91aF0d7aB68aeAa961B",
+   "method": "eligibility",
+   "args": [
+    1
+   ],
+   "value": {
+    "eligible": true,
+    "reason": "approved and current"
+   }
+  }
+ ],
+ "owner": "0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E",
+ "funded": true,
+ "fixture_watch": 3,
+ "phase1_done_at": "2026-12-03T21:42:27Z",
+ "github_reading_at": "2026-12-03T21:38:08Z"
+}
