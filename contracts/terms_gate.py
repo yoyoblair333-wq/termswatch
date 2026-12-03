@@ -21,10 +21,20 @@ Flow:
                                (gl.get_contract_at(tw).view().get_watch(id)) and decide:
         - any forbidden clause PRESENT          -> "rejected"  (or "revoked" if it was approved)
         - any forbidden clause UNCLEAR/UNKNOWN  -> "needs_human"
-        - reading older than max_age_h, never
-          read, or last read UNREADABLE         -> unchanged, reverts with a reason
+        - never read                            -> unchanged, reverts with a reason
+        - reading older than max_age_h, or last
+          read UNREADABLE                       -> "unverified": any earlier approval is
+                                                   cleared and the reason is recorded
         - otherwise                             -> "approved", pinned to that TermsWatch version
-  is_approved(vendor_id)       the one bool a payment contract checks
+  is_approved(vendor_id)       the one bool a payment contract checks. It fails closed:
+                               it re-reads TermsWatch on every call and returns True only if
+                               the stored status is "approved" AND TermsWatch's latest check
+                               was READ AND it is no older than max_age_h AND the TermsWatch
+                               version is still the one that was approved. Anything else,
+                               including an unreachable TermsWatch or an unparseable clock,
+                               returns False. So an approval expires by itself; nobody has
+                               to call review() for a stale vendor to stop being payable.
+  eligibility(vendor_id)       the same check with the reason spelled out, for auditors
 
 On revocation the gate also records WHICH forbidden clauses appeared since the
 approved version, using TermsWatch.changed_since(watch_id, approved_version),
@@ -51,7 +61,7 @@ class Vendor:
     name: str
     watch_id: u256
     added_by: Address
-    status: str             # "pending" | "approved" | "rejected" | "needs_human" | "revoked"
+    status: str             # "pending" | "approved" | "rejected" | "needs_human" | "revoked" | "unverified"
     approved_version: u256  # TermsWatch version the approval is pinned to (0 = never approved)
     reviewed_at: str        # tx time of the last review
     reading_at: str         # TermsWatch last_check the last review used
@@ -132,6 +142,34 @@ class TermsGate(gl.Contract):
     def _tw(self):
         return gl.get_contract_at(self.terms_watch)
 
+    def _bad_reading(self, w: dict, now: datetime) -> str:
+        """'' if TermsWatch's latest check can be relied on, else the reason it cannot."""
+        if w.get("last_status") != "READ":
+            return "UNREADABLE"
+        if now - _parse(w["last_check"]) > timedelta(hours=int(self.max_age_h)):
+            return "STALE_READING"
+        return ""
+
+    def _eligibility(self, vendor_id: int) -> tuple:
+        v = self._get(vendor_id)
+        if v.status != "approved":
+            return False, "status is " + v.status
+        try:
+            w = self._tw().view().get_watch(int(v.watch_id))
+            if not isinstance(w, dict) or int(w.get("versions", 0)) < 1:
+                return False, "TermsWatch has no reading"
+            now = _parse(gl.message_raw["datetime"])
+            bad = self._bad_reading(w, now)
+            if bad == "UNREADABLE":
+                return False, "TermsWatch's latest check was UNREADABLE"
+            if bad:
+                return False, f"TermsWatch reading is older than {int(self.max_age_h)} h"
+            if int(w["versions"]) != int(v.approved_version):
+                return False, "terms changed since approval; review again"
+        except Exception:
+            return False, "TermsWatch reading unavailable"
+        return True, "approved and current"
+
     # -- writes ----------------------------------------------------------
 
     @gl.public.write
@@ -159,17 +197,22 @@ class TermsGate(gl.Contract):
         w = self._tw().view().get_watch(int(v.watch_id))
         if not isinstance(w, dict) or int(w.get("versions", 0)) < 1:
             _fail("TermsWatch has not read this page yet; call request_check first")
-        if w.get("last_status") != "READ":
-            _fail("TermsWatch's last reading of this page was UNREADABLE; request a new check")
-        reading = _parse(w["last_check"])
         now = _now()
-        if now - reading > timedelta(hours=int(self.max_age_h)):
-            _fail(f"TermsWatch reading is older than {int(self.max_age_h)} h; request a new check")
+        bad = self._bad_reading(w, now)
+        if bad:
+            # Fail closed: a reading we cannot rely on clears any approval instead of
+            # reverting, because a revert would leave the old "approved" in storage.
+            v.status = "unverified"
+            v.reasons_json = json.dumps([bad])
+            v.reviewed_at = _iso(now)
+            v.reading_at = str(w.get("last_check", ""))
+            return self._dict(v)
         status, reasons = decide(w.get("clauses", {}), json.loads(self.forbidden_json))
         version = int(w["versions"])
+        was_approved = v.status in ("approved", "unverified") and int(v.approved_version) > 0
         if status == "approved":
             v.approved_version = u256(version)
-        elif status == "rejected" and v.status == "approved":
+        elif status == "rejected" and was_approved:
             status = "revoked"
             changed = self._tw().view().changed_since(int(v.watch_id), int(v.approved_version))
             reasons = [c for c in reasons if c in changed] or reasons
@@ -183,8 +226,13 @@ class TermsGate(gl.Contract):
 
     @gl.public.view
     def is_approved(self, vendor_id: int) -> bool:
-        """The call a payment contract gates on."""
-        return self._get(vendor_id).status == "approved"
+        """The call a payment contract gates on. Fails closed; see the module docstring."""
+        return self._eligibility(vendor_id)[0]
+
+    @gl.public.view
+    def eligibility(self, vendor_id: int) -> dict:
+        ok, reason = self._eligibility(vendor_id)
+        return {"eligible": ok, "reason": reason}
 
     @gl.public.view
     def get_vendor(self, vendor_id: int) -> dict:

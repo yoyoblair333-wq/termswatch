@@ -1,0 +1,21 @@
+Harbor Ledger Terms of Service (TermsGate fail-closed test fixture, version 1)
+
+Last updated: December 3, 2026.
+
+1. The service. Harbor Ledger provides bookkeeping software for small businesses. These terms are an agreement between you and Harbor Ledger Ltd. By creating an account you accept them.
+
+2. Your account. You are responsible for activity under your account and for keeping your sign-in details secure. You must be at least 18 years old to use the service.
+
+3. Fees. Paid plans are billed for a fixed term that you choose at checkout. A plan ends at the end of its term and does not renew by itself; you may buy a new term at any time.
+
+4. Your data. You own the records you upload. We process them only to provide the service to you. We do not sell your data to anyone, and we do not use your records to train machine-learning or AI models.
+
+5. Changes to these terms. We will not change these terms during a paid term. New terms apply only if you accept them when you buy a new term.
+
+6. Ending the agreement. You may close your account at any time. We may close an account only for non-payment or for a serious breach of these terms, after 30 days' written notice and a chance to fix the problem.
+
+7. Liability. Nothing in these terms limits either party's liability; each party is responsible for the losses it causes under the ordinary law of contract.
+
+8. Disputes. Any dispute may be brought in the courts where you live. Nothing in these terms requires arbitration, and nothing in these terms stops you from bringing or joining a class or group action in court.
+
+9. Contact. Questions about these terms: legal@harborledger.example

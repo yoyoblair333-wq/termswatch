@@ -57,9 +57,10 @@ if tw.view().changed_since(watch_id, accepted_version):
 
 - `review(vendor)` calls `get_watch(id)` on TermsWatch. A forbidden clause `PRESENT` gives `rejected`. `UNCLEAR`/`UNKNOWN` gives `needs_human`. Otherwise it gives `approved`, pinned to that TermsWatch version. A reading older than the gate's `max_age_h`, never made, or `UNREADABLE` is refused.
 - If an approved vendor's terms later gain a forbidden clause, the next review gives `revoked`. It records which clauses appeared, using `changed_since(id, approved_version)`.
-- `is_approved(vendor)` is the one bool a payment contract checks.
+- `is_approved(vendor)` is the one bool a payment contract checks. **It fails closed** (changed Dec 3, 2026 after steward review): it re-reads TermsWatch on every call and returns true only if the stored status is `approved`, TermsWatch's latest check was `READ`, that check is no older than `max_age_h`, and the TermsWatch version is still the approved one. An unreachable TermsWatch or an unparseable clock also returns false. `eligibility(vendor)` returns the same answer with the reason.
+- `review` no longer reverts on a stale or `UNREADABLE` reading. It sets the vendor to `unverified` and records the reason, so an earlier approval is cleared in storage.
 
-Live on studionet, gating on the TermsWatch deployment above: [`0x42f42502603ac5893CF3FF21e24583117d094A52`](https://explorer-studio.genlayer.com/address/0x42f42502603ac5893CF3FF21e24583117d094A52). The demo vendor (arbitration + class waiver added in v2) was **rejected**, GitHub was **approved** (`is_approved == true`), and a second gate with a 1-hour freshness rule **refused** the same reading on-chain. Every transaction: [docs/GATE_LIVE_EVIDENCE.md](docs/GATE_LIVE_EVIDENCE.md). 20 direct-mode tests cover approve, reject, needs_human, revoke, re-approve, stale, unreadable and bounds.
+Live on studionet, gating on the TermsWatch deployment above: [`0x42f42502603ac5893CF3FF21e24583117d094A52`](https://explorer-studio.genlayer.com/address/0x42f42502603ac5893CF3FF21e24583117d094A52). The demo vendor (arbitration + class waiver added in v2) was **rejected**, GitHub was **approved** (`is_approved == true`), and a second gate with a 1-hour freshness rule **refused** the same reading on-chain. Every transaction: [docs/GATE_LIVE_EVIDENCE.md](docs/GATE_LIVE_EVIDENCE.md). 27 direct-mode tests cover approve, reject, needs_human, revoke, re-approve, bounds, and the fail-closed cases: an approved vendor becomes ineligible when its reading expires, when the latest check is UNREADABLE, when the terms version changes, and when TermsWatch cannot be read, each with and without a `review` call. The deployment linked above is the original version; the fail-closed version's deployment and live checks are recorded in [docs/GATE_V2_LIVE_EVIDENCE.md](docs/GATE_V2_LIVE_EVIDENCE.md) once that run completes.
 
 ## Live run (studionet)
 
@@ -79,7 +80,7 @@ The demo policy is hosted at <https://yoyoblair333-wq.github.io/termswatch/demo-
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
 genvm-lint check contracts/terms_watch.py
-python -m pytest tests/direct -q          # 31 direct-mode tests (real GenVM SDK, web + LLM mocked)
+python -m pytest tests/direct -q          # 58 direct-mode tests (real GenVM SDK, web + LLM mocked)
 python scripts/live_run.py                # studionet live run (needs genlayer-py >= 0.19 and glkit)
 ```
 

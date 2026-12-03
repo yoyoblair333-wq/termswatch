@@ -113,18 +113,113 @@ def test_reapproved_after_fix(gate):
     assert out["status"] == "approved" and out["approved_version"] == 2
 
 
-@pytest.mark.parametrize("w,msg", [
-    (watch(versions=0, last=""), "has not read this page"),
+def test_review_reverts_when_never_read(direct_vm, gate):
+    g, calls = gate
+    calls["get_watch"] = watch(versions=0, last="")
+    vid = g.add_vendor("Unread Co", 7)
+    with direct_vm.expect_revert("has not read this page"):
+        g.review(vid)
+    assert g.get_vendor(vid)["status"] == "pending"
+
+
+@pytest.mark.parametrize("w,reason", [
     (watch(status="UNREADABLE"), "UNREADABLE"),
-    (watch(last="2026-11-26T11:59:59Z"), "older than 48 h"),
+    (watch(last="2026-11-27T11:59:59Z"), "STALE_READING"),
 ])
-def test_review_refuses_bad_readings(direct_vm, gate, w, msg):
+def test_review_of_bad_reading_marks_unverified(gate, w, reason):
     g, calls = gate
     calls["get_watch"] = w
     vid = g.add_vendor("Stale Co", 7)
-    with direct_vm.expect_revert(msg):
-        g.review(vid)
-    assert g.get_vendor(vid)["status"] == "pending"
+    out = g.review(vid)                      # no revert: the state change must stick
+    assert out["status"] == "unverified" and out["reasons"] == [reason]
+    assert g.is_approved(vid) is False
+
+
+# -- fail-closed eligibility (steward request, Dec 2026) ----------------------
+
+def approved_vendor(g):
+    vid = g.add_vendor("GitHub", 7)
+    assert g.review(vid)["status"] == "approved" and g.is_approved(vid) is True
+    return vid
+
+
+def test_approval_expires_without_any_review(direct_vm, gate):
+    """An approved vendor stops being payable once its reading passes max_age_h."""
+    g, calls = gate
+    vid = approved_vendor(g)                              # reading 10:00, max age 48 h
+    set_tx_time(direct_vm, "2026-12-01T09:59:59Z")        # 47 h 59 m 59 s old
+    assert g.is_approved(vid) is True
+    set_tx_time(direct_vm, "2026-12-01T10:00:01Z")        # 48 h 0 m 1 s old
+    assert g.is_approved(vid) is False
+    assert g.eligibility(vid) == {"eligible": False, "reason": "TermsWatch reading is older than 48 h"}
+    assert g.get_vendor(vid)["status"] == "approved"      # nobody called review(); the view still refuses
+
+
+def test_unreadable_latest_check_blocks_without_any_review(gate):
+    """An approved vendor stops being payable when TermsWatch's latest check is UNREADABLE."""
+    g, calls = gate
+    vid = approved_vendor(g)
+    calls["get_watch"] = watch(status="UNREADABLE", last="2026-11-29T11:30:00Z")
+    assert g.is_approved(vid) is False
+    assert g.eligibility(vid) == {"eligible": False, "reason": "TermsWatch's latest check was UNREADABLE"}
+
+
+def test_stale_review_clears_an_existing_approval(direct_vm, gate):
+    g, calls = gate
+    vid = approved_vendor(g)
+    set_tx_time(direct_vm, "2026-12-02T12:00:00Z")        # reading is now 74 h old
+    out = g.review(vid)
+    assert out["status"] == "unverified" and out["reasons"] == ["STALE_READING"]
+    assert out["approved_version"] == 1                   # kept for the audit trail
+    assert g.is_approved(vid) is False
+    # Even if the clock is wound back inside the window, the stored status blocks payment.
+    set_tx_time(direct_vm, NOW)
+    assert g.is_approved(vid) is False
+    assert g.eligibility(vid)["reason"] == "status is unverified"
+
+
+def test_unreadable_review_clears_an_existing_approval(gate):
+    g, calls = gate
+    vid = approved_vendor(g)
+    calls["get_watch"] = watch(status="UNREADABLE", last="2026-11-29T11:30:00Z")
+    out = g.review(vid)
+    assert out["status"] == "unverified" and out["reasons"] == ["UNREADABLE"]
+    assert g.is_approved(vid) is False
+    # A later good reading alone does not restore payment; review() has to run again.
+    calls["get_watch"] = watch(last="2026-11-29T11:45:00Z")
+    assert g.is_approved(vid) is False
+    assert g.review(vid)["status"] == "approved" and g.is_approved(vid) is True
+
+
+def test_new_terms_version_blocks_until_reviewed(gate):
+    g, calls = gate
+    vid = approved_vendor(g)
+    calls["get_watch"] = watch(versions=2, last="2026-11-29T11:30:00Z")   # changed, still clean
+    assert g.is_approved(vid) is False
+    assert g.eligibility(vid)["reason"] == "terms changed since approval; review again"
+    assert g.review(vid)["approved_version"] == 2 and g.is_approved(vid) is True
+
+
+def test_unverified_then_forbidden_clause_is_a_revocation(gate):
+    g, calls = gate
+    vid = approved_vendor(g)
+    calls["get_watch"] = watch(status="UNREADABLE", last="2026-11-29T11:30:00Z")
+    assert g.review(vid)["status"] == "unverified"
+    calls["get_watch"] = watch(versions=2, last="2026-11-29T11:45:00Z", ARBITRATION="PRESENT")
+    calls["changed_since"] = ["ARBITRATION"]
+    assert g.review(vid)["status"] == "revoked"
+
+
+def test_unreachable_terms_watch_or_bad_clock_fail_closed(direct_vm, gate):
+    g, calls = gate
+    vid = approved_vendor(g)
+    set_tx_time(direct_vm, "not-a-date")
+    assert g.is_approved(vid) is False
+    set_tx_time(direct_vm, NOW)
+    assert g.is_approved(vid) is True
+    calls["get_watch"] = "garbage"                        # TermsWatch answers with something unusable
+    assert g.is_approved(vid) is False
+    assert g.eligibility(vid)["reason"] == "TermsWatch has no reading"
 
 
 def test_request_check_emits_to_terms_watch(gate):
