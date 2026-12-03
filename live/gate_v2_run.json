@@ -192,6 +192,26 @@
    "args": [
     1
    ]
+  },
+  {
+   "name": "a_review_stale_clears_approval",
+   "tx": "0x31406aa7d62402ad2692cc8250487aff6d3908a063a6f57d6e6e7cdcb7c844c5",
+   "at": "2026-12-03T22:41:25Z",
+   "status": "None",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "leader_result": {
+    "status": "return",
+    "payload": {
+     "readable": "{\"added_by\":\"0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E\",\"approved_version\":1,\"id\":1,\"name\":\"GitHub\",\"reading_at\":\"2026-12-03T21:38:08Z\",\"reasons\":[\"STALE_READING\"],\"reviewed_at\":\"2026-12-03T22:41:17Z\",\"status\":\"unverified\",\"watch_id\":2}"
+    }
+   },
+   "ok": true,
+   "contract": "0xBB135354Db2BF530C7a032863b033dC89b6E072c",
+   "method": "review",
+   "args": [
+    1
+   ]
   }
  ],
  "reads": [
@@ -342,11 +362,87 @@
     "eligible": true,
     "reason": "approved and current"
    }
+  },
+  {
+   "name": "a_vendor_stored_status_before_any_review",
+   "at": "2026-12-03T22:41:13Z",
+   "contract": "0xBB135354Db2BF530C7a032863b033dC89b6E072c",
+   "method": "get_vendor",
+   "args": [
+    1
+   ],
+   "value": {
+    "added_by": "0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E",
+    "approved_version": 1,
+    "id": 1,
+    "name": "GitHub",
+    "reading_at": "2026-12-03T21:38:08Z",
+    "reasons": [],
+    "reviewed_at": "2026-12-03T21:41:51Z",
+    "status": "approved",
+    "watch_id": 2
+   }
+  },
+  {
+   "name": "a_is_approved_after_expiry_no_review",
+   "at": "2026-12-03T22:41:14Z",
+   "contract": "0xBB135354Db2BF530C7a032863b033dC89b6E072c",
+   "method": "is_approved",
+   "args": [
+    1
+   ],
+   "value": false
+  },
+  {
+   "name": "a_eligibility_after_expiry_no_review",
+   "at": "2026-12-03T22:41:15Z",
+   "contract": "0xBB135354Db2BF530C7a032863b033dC89b6E072c",
+   "method": "eligibility",
+   "args": [
+    1
+   ],
+   "value": {
+    "eligible": false,
+    "reason": "TermsWatch reading is older than 1 h"
+   }
+  },
+  {
+   "name": "a_vendor_after_stale_review",
+   "at": "2026-12-03T22:41:26Z",
+   "contract": "0xBB135354Db2BF530C7a032863b033dC89b6E072c",
+   "method": "get_vendor",
+   "args": [
+    1
+   ],
+   "value": {
+    "added_by": "0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E",
+    "approved_version": 1,
+    "id": 1,
+    "name": "GitHub",
+    "reading_at": "2026-12-03T21:38:08Z",
+    "reasons": [
+     "STALE_READING"
+    ],
+    "reviewed_at": "2026-12-03T22:41:17Z",
+    "status": "unverified",
+    "watch_id": 2
+   }
+  },
+  {
+   "name": "a_is_approved_after_stale_review",
+   "at": "2026-12-03T22:41:26Z",
+   "contract": "0xBB135354Db2BF530C7a032863b033dC89b6E072c",
+   "method": "is_approved",
+   "args": [
+    1
+   ],
+   "value": false
   }
  ],
  "owner": "0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E",
  "funded": true,
  "fixture_watch": 3,
  "phase1_done_at": "2026-12-03T21:42:27Z",
- "github_reading_at": "2026-12-03T21:38:08Z"
+ "github_reading_at": "2026-12-03T21:38:08Z",
+ "phase2_done_at": "2026-12-03T22:41:26Z"
 }
