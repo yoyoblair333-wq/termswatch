@@ -212,6 +212,46 @@
    "args": [
     1
    ]
+  },
+  {
+   "name": "tw_check_fixture_unreadable",
+   "tx": "0xcdfe65ff7fca859430c66f78fc7fd11898c2d0dac9660f15db451683bb9e71fa",
+   "at": "2026-12-04T03:50:31Z",
+   "status": "None",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "leader_result": {
+    "status": "return",
+    "payload": {
+     "readable": "{\"changed_at\":\"2026-12-03T21:40:58Z\",\"checks\":2,\"clauses\":{\"AI_TRAINING\":\"ABSENT\",\"ARBITRATION\":\"ABSENT\",\"AUTO_RENEWAL\":\"ABSENT\",\"CLASS_WAIVER\":\"ABSENT\",\"DATA_SALE\":\"ABSENT\",\"LIABILITY_CAP\":\"ABSENT\",\"TERMINATION_AT_WILL\":\"ABSENT\",\"UNILATERAL_CHANGE\":\"ABSENT\"},\"created_at\":\"2026-12-03T21:40:48Z\",\"creator\":\"0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E\",\"id\":3,\"last_check\":\"2026-12-04T03:50:22Z\",\"last_status\":\"UNREADABLE\",\"name\":\"Harbor Ledger ToS (TermsGate fixture)\",\"url\":\"https://raw.githubusercontent.com/yoyoblair333-wq/termswatch/main/live/fixtures/gate-test-terms.txt\",\"versions\":1}"
+    }
+   },
+   "ok": true,
+   "contract": "0x60D057b825B1D8068CeA05986d3c7d0c9e3cc61c",
+   "method": "check",
+   "args": [
+    3
+   ]
+  },
+  {
+   "name": "b_review_unreadable_clears_approval",
+   "tx": "0x5f5a7e9a4d8629915c665aa40e01253a81e865c13341f2f5d276032769902723",
+   "at": "2026-12-04T03:52:07Z",
+   "status": "None",
+   "result": "MAJORITY_AGREE",
+   "execution": "SUCCESS",
+   "leader_result": {
+    "status": "return",
+    "payload": {
+     "readable": "{\"added_by\":\"0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E\",\"approved_version\":1,\"id\":1,\"name\":\"Harbor Ledger (fixture)\",\"reading_at\":\"2026-12-04T03:50:22Z\",\"reasons\":[\"UNREADABLE\"],\"reviewed_at\":\"2026-12-04T03:51:43Z\",\"status\":\"unverified\",\"watch_id\":3}"
+    }
+   },
+   "ok": true,
+   "contract": "0x8D093Bd70aCe0cE55AA5D91aF0d7aB68aeAa961B",
+   "method": "review",
+   "args": [
+    1
+   ]
   }
  ],
  "reads": [
@@ -437,6 +477,206 @@
     1
    ],
    "value": false
+  },
+  {
+   "name": "b_is_approved_before_unreadable_check",
+   "at": "2026-12-04T03:50:20Z",
+   "contract": "0x8D093Bd70aCe0cE55AA5D91aF0d7aB68aeAa961B",
+   "method": "is_approved",
+   "args": [
+    1
+   ],
+   "value": true
+  },
+  {
+   "name": "tw_fixture_after_unreadable_check",
+   "at": "2026-12-04T03:50:33Z",
+   "contract": "0x60D057b825B1D8068CeA05986d3c7d0c9e3cc61c",
+   "method": "get_watch",
+   "args": [
+    3
+   ],
+   "value": {
+    "changed_at": "2026-12-03T21:40:58Z",
+    "checks": 2,
+    "clauses": {
+     "AI_TRAINING": "ABSENT",
+     "ARBITRATION": "ABSENT",
+     "AUTO_RENEWAL": "ABSENT",
+     "CLASS_WAIVER": "ABSENT",
+     "DATA_SALE": "ABSENT",
+     "LIABILITY_CAP": "ABSENT",
+     "TERMINATION_AT_WILL": "ABSENT",
+     "UNILATERAL_CHANGE": "ABSENT"
+    },
+    "created_at": "2026-12-03T21:40:48Z",
+    "creator": "0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E",
+    "id": 3,
+    "last_check": "2026-12-04T03:50:22Z",
+    "last_status": "UNREADABLE",
+    "name": "Harbor Ledger ToS (TermsGate fixture)",
+    "url": "https://raw.githubusercontent.com/yoyoblair333-wq/termswatch/main/live/fixtures/gate-test-terms.txt",
+    "versions": 1
+   }
+  },
+  {
+   "name": "b_vendor_stored_status_before_any_review",
+   "at": "2026-12-04T03:50:33Z",
+   "contract": "0x8D093Bd70aCe0cE55AA5D91aF0d7aB68aeAa961B",
+   "method": "get_vendor",
+   "args": [
+    1
+   ],
+   "value": {
+    "added_by": "0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E",
+    "approved_version": 1,
+    "id": 1,
+    "name": "Harbor Ledger (fixture)",
+    "reading_at": "2026-12-03T21:40:58Z",
+    "reasons": [],
+    "reviewed_at": "2026-12-03T21:42:16Z",
+    "status": "approved",
+    "watch_id": 3
+   }
+  },
+  {
+   "name": "b_is_approved_after_unreadable_no_review",
+   "at": "2026-12-04T03:50:34Z",
+   "contract": "0x8D093Bd70aCe0cE55AA5D91aF0d7aB68aeAa961B",
+   "method": "is_approved",
+   "args": [
+    1
+   ],
+   "value": false
+  },
+  {
+   "name": "b_eligibility_after_unreadable_no_review",
+   "at": "2026-12-04T03:50:35Z",
+   "contract": "0x8D093Bd70aCe0cE55AA5D91aF0d7aB68aeAa961B",
+   "method": "eligibility",
+   "args": [
+    1
+   ],
+   "value": {
+    "eligible": false,
+    "reason": "TermsWatch's latest check was UNREADABLE"
+   }
+  },
+  {
+   "name": "b_is_approved_before_unreadable_check",
+   "at": "2026-12-04T03:51:37Z",
+   "contract": "0x8D093Bd70aCe0cE55AA5D91aF0d7aB68aeAa961B",
+   "method": "is_approved",
+   "args": [
+    1
+   ],
+   "value": false
+  },
+  {
+   "name": "tw_fixture_after_unreadable_check",
+   "at": "2026-12-04T03:51:38Z",
+   "contract": "0x60D057b825B1D8068CeA05986d3c7d0c9e3cc61c",
+   "method": "get_watch",
+   "args": [
+    3
+   ],
+   "value": {
+    "changed_at": "2026-12-03T21:40:58Z",
+    "checks": 2,
+    "clauses": {
+     "AI_TRAINING": "ABSENT",
+     "ARBITRATION": "ABSENT",
+     "AUTO_RENEWAL": "ABSENT",
+     "CLASS_WAIVER": "ABSENT",
+     "DATA_SALE": "ABSENT",
+     "LIABILITY_CAP": "ABSENT",
+     "TERMINATION_AT_WILL": "ABSENT",
+     "UNILATERAL_CHANGE": "ABSENT"
+    },
+    "created_at": "2026-12-03T21:40:48Z",
+    "creator": "0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E",
+    "id": 3,
+    "last_check": "2026-12-04T03:50:22Z",
+    "last_status": "UNREADABLE",
+    "name": "Harbor Ledger ToS (TermsGate fixture)",
+    "url": "https://raw.githubusercontent.com/yoyoblair333-wq/termswatch/main/live/fixtures/gate-test-terms.txt",
+    "versions": 1
+   }
+  },
+  {
+   "name": "b_vendor_stored_status_before_any_review",
+   "at": "2026-12-04T03:51:39Z",
+   "contract": "0x8D093Bd70aCe0cE55AA5D91aF0d7aB68aeAa961B",
+   "method": "get_vendor",
+   "args": [
+    1
+   ],
+   "value": {
+    "added_by": "0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E",
+    "approved_version": 1,
+    "id": 1,
+    "name": "Harbor Ledger (fixture)",
+    "reading_at": "2026-12-03T21:40:58Z",
+    "reasons": [],
+    "reviewed_at": "2026-12-03T21:42:16Z",
+    "status": "approved",
+    "watch_id": 3
+   }
+  },
+  {
+   "name": "b_is_approved_after_unreadable_no_review",
+   "at": "2026-12-04T03:51:40Z",
+   "contract": "0x8D093Bd70aCe0cE55AA5D91aF0d7aB68aeAa961B",
+   "method": "is_approved",
+   "args": [
+    1
+   ],
+   "value": false
+  },
+  {
+   "name": "b_eligibility_after_unreadable_no_review",
+   "at": "2026-12-04T03:51:41Z",
+   "contract": "0x8D093Bd70aCe0cE55AA5D91aF0d7aB68aeAa961B",
+   "method": "eligibility",
+   "args": [
+    1
+   ],
+   "value": {
+    "eligible": false,
+    "reason": "TermsWatch's latest check was UNREADABLE"
+   }
+  },
+  {
+   "name": "b_vendor_after_unreadable_review",
+   "at": "2026-12-04T03:52:07Z",
+   "contract": "0x8D093Bd70aCe0cE55AA5D91aF0d7aB68aeAa961B",
+   "method": "get_vendor",
+   "args": [
+    1
+   ],
+   "value": {
+    "added_by": "0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E",
+    "approved_version": 1,
+    "id": 1,
+    "name": "Harbor Ledger (fixture)",
+    "reading_at": "2026-12-04T03:50:22Z",
+    "reasons": [
+     "UNREADABLE"
+    ],
+    "reviewed_at": "2026-12-04T03:51:43Z",
+    "status": "unverified",
+    "watch_id": 3
+   }
+  },
+  {
+   "name": "b_is_approved_after_unreadable_review",
+   "at": "2026-12-04T03:52:08Z",
+   "contract": "0x8D093Bd70aCe0cE55AA5D91aF0d7aB68aeAa961B",
+   "method": "is_approved",
+   "args": [
+    1
+   ],
+   "value": false
   }
  ],
  "owner": "0x17c4ff22CDBa0cb8DaDAA158380c142D169d636E",
@@ -444,5 +684,6 @@
  "fixture_watch": 3,
  "phase1_done_at": "2026-12-03T21:42:27Z",
  "github_reading_at": "2026-12-03T21:38:08Z",
- "phase2_done_at": "2026-12-03T22:41:26Z"
+ "phase2_done_at": "2026-12-03T22:41:26Z",
+ "phase3_done_at": "2026-12-04T03:52:08Z"
 }
